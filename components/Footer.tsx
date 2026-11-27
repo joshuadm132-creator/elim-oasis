@@ -17,7 +17,7 @@ export default async function Footer() {
           
           <div>
             <Link href="/" className="font-serif text-4xl font-black tracking-tighter text-brand">
-              {nav.logoText}
+              {nav.logo}
             </Link>
             {/* Changed text-muted to a lighter cream for dark background */}
             <p className="mt-6 max-w-md text-sm leading-relaxed text-ink/70">

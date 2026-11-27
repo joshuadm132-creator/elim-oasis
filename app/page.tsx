@@ -7,6 +7,7 @@ import Reveal from "@/components/Reveal";
 
 export default function HomePage() {
   return (
+    
     <main>
       <Hero />
       <Services />

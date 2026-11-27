@@ -5,7 +5,9 @@ export default function Services() {
 
   return (
     <section id="services" className="bg-ink-soft py-24 sm:py-32">
+    
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
+      <Reveal>
         {/* Section Header */}
         <div className="mx-auto max-w-2xl text-center mb-16">
           <h2 className="font-serif text-4xl font-bold tracking-tight text-blue sm:text-5xl">
@@ -15,9 +17,10 @@ export default function Services() {
             {services.subtitle}
           </p>
         </div>
-
+    </Reveal>
         {/* Services Grid */}
-        <Reveal>
+       
+        <Reveal> hieeeeeeeeee
           <div className="mx-auto grid max-w-2xl grid-cols-1 gap-8 sm:grid-cols-2 lg:max-w-none lg:grid-cols-3">
             {services.items.map((service) => (
               <div
