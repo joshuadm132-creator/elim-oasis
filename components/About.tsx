@@ -8,7 +8,7 @@ export default function About() {
   return (
     <section id="about" className="bg-ink py-24 sm:py-32 overflow-hidden">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <Reveal>
+        {/* <Reveal> */}
           <div className="grid grid-cols-1 gap-y-16 gap-x-16 lg:grid-cols-2 lg:items-center">
             {/* LEFT COLUMN: Introduction Video */}
             <div className="relative mx-auto w-full max-w-md lg:max-w-none">
@@ -16,14 +16,14 @@ export default function About() {
               <div className="absolute inset-0 translate-x-5 translate-y-5 bg-brand rounded-sm" />
 
               {/* Video container */}
-              <Reveal>
+              {/* <Reveal> */}
                 <div className="relative z-10 aspect-[4/5] w-full overflow-hidden bg-ink-soft shadow-md rounded-sm">
                   <AboutVideo
                     src={about.video.src}
                     poster={about.video.poster}
                   />
                 </div>
-              </Reveal>
+              {/* </Reveal> */}
             </div>
 
             {/* RIGHT COLUMN: Text Content */}
@@ -42,6 +42,26 @@ export default function About() {
                 ))}
               </div>
 
+              <div className="mt-10">
+                <h3 className="font-serif text-2xl font-semibold text-surface">
+                  {about.activities.title}
+                </h3>
+
+                <div className="mt-6 space-y-5">
+                  {about.activities.items.map((activity, index) => (
+                    <div key={index} className="border-l-2 border-brand pl-5">
+                      <h4 className="font-semibold text-surface">
+                        {activity.title}
+                      </h4>
+
+                      <p className="mt-2 text-sm leading-relaxed text-muted">
+                        {activity.description}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
               {/* Clickable CTA (Chamfered corners) */}
               <div className="mt-10">
                 <a
@@ -54,7 +74,7 @@ export default function About() {
               </div>
             </div>
           </div>
-        </Reveal>
+        {/* </Reveal> */}
       </div>
     </section>
   );

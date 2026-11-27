@@ -58,6 +58,14 @@ export interface AboutConfig {
   subtitle: string;
   paragraphs: string[];
 
+  activities: {
+  title: string;
+  items: {
+    title: string;
+    description: string;
+  }[];
+};
+
   image: {
     src: string;
     alt: string;
@@ -216,6 +224,7 @@ export const siteConfig: SiteConfig = {
       "Our approach brings together advocacy, empowerment and service-user involvement, training, education and capacity building. We aim to strengthen awareness and supportive environments across families, schools, communities, primary care and specialist-care settings. We also recognise that mental health experiences are varied and can include depression, anxiety, stress-related conditions, psychosis, bipolar disorder, dementia and other neurocognitive conditions.",
       "We believe young people should have a voice in matters affecting their lives. By encouraging participation and collaboration with families, carers and relevant community stakeholders, we want to help reduce stigma, improve understanding and make it easier for boys to seek appropriate support when they need it.",
     ],
+    
     image: {
       src: "/elimo-oasis-about.png",
       alt: "Children and young people participating in a supportive community setting",
@@ -229,6 +238,26 @@ export const siteConfig: SiteConfig = {
       text: "Talk to us",
       href: "#contact",
     },
+    activities: {
+  title: "Our Activities",
+  items: [
+    {
+      title: "School Training",
+      description:
+        "Training and engagement activities with Southridge School, supporting awareness and learning around mental health and wellbeing.",
+    },
+    {
+      title: "Organisational Collaboration",
+      description:
+        "Engagement with Remnant Lightbearers in support of community awareness and youth-focused initiatives.",
+    },
+    {
+      title: "Community Youth Outreach",
+      description:
+        "Outreach work with young people in Domboshawa, encouraging engagement, awareness and conversations around psychosocial wellbeing.",
+    },
+  ],
+},
   },
 
   /*
