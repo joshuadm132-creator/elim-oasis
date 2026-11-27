@@ -1,36 +1,38 @@
+
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #F8F1E6;
+  --foreground: #173F3B;
 }
 
 @theme {
-  /* ===== Warm Cream Theme ===== */
-  --color-ink: #FAF8F5;        /* Main background: Warm off-white/cream */
-  --color-ink-soft: #F0EAE1;   /* Alternate sections: Soft sand/beige */
-  
-  --color-surface: #2D2A26;    /* Primary text: Deep espresso/charcoal */
-  --color-muted: #6B665E;      /* Secondary text: Warm gray */
-  
-  --color-brand: #D45D3F;      /* Primary accent: Terracotta/Burnt Orange */
-  --color-brand-dark: #B84A2F; /* Hover state: Deep terracotta */
-   
-  --color-blue: #1C3F60;
+  /* ===== ELIMO OASIS BRAND THEME ===== */
+
+  /* Backgrounds */
+  --color-ink: #F8F1E6;
+  --color-ink-soft: #EFE5D6;
+ 
+  /* Typography */
+  --color-surface: #173F3B;
+  --color-muted: #74766C;
+
+  /* Brand colours */
+  --color-brand: #B58A3A;
+  --color-brand-dark: #96702C;
+
+  /* Teal variations */
+  --color-blue: #075B56;
+  --color-teal: #075B56;
+  --color-teal-dark: #064843;
 
   /* Fonts */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
 }

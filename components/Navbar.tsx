@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
+import Image from "next/image";
 
 export default function Navbar() {
   const { nav } = siteConfig;
@@ -15,25 +16,31 @@ export default function Navbar() {
         Mobile: flex layout.
       */}
       <div className="mx-auto flex h-14 max-w-[90rem] items-center justify-between px-6 md:grid md:grid-cols-3 md:justify-items-center lg:px-12">
-        
         {/* Logo - Far Left (Desktop) / Left (Mobile) */}
         <div className="justify-self-start">
           <Link
             href="/"
             onClick={() => setMenuOpen(false)}
-            className="font-serif text-3xl font-black tracking-tighter text-brand-dark"
+            className="flex items-center"
           >
-            {nav.logoText}
+            <Image
+              src={nav.logo}
+              alt={nav.logo_alt}
+              width={60}
+              height={60}
+              className="h-14 w-14 object-contain"
+              priority
+            />
           </Link>
         </div>
 
         {/* Center Links - Centered relative to the entire Navbar (Desktop Only) */}
-        <ul className="hidden items-center justify-center gap-10 md:flex">
+        <ul className="hidden items-center justify-end gap-10 md:flex">
           {nav.links.map((link) => (
             <li key={link.label}>
               <Link
                 href={link.href}
-                className="text-sm font-medium text-surface/80 transition-colors hover:text-brand"
+                className="whitespace-nowrap text-sm font-medium text-surface/80 transition-colors hover:text-brand"
               >
                 {link.label}
               </Link>
@@ -47,9 +54,6 @@ export default function Navbar() {
           Mobile - Hamburger Button 
         */}
         <div className="flex items-center justify-end w-full justify-self-end">
-          
-         
-
           {/* Mobile Toggle Button */}
           <button
             type="button"
@@ -60,7 +64,6 @@ export default function Navbar() {
           >
             {menuOpen ? "✕" : "☰"}
           </button>
-          
         </div>
       </div>
 
@@ -78,8 +81,6 @@ export default function Navbar() {
                 {link.label}
               </Link>
             ))}
-            
-           
           </div>
         </div>
       )}

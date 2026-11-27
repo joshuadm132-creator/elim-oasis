@@ -1,4 +1,12 @@
 /* =========================================
+   ELIMO OASIS — SITE CONFIGURATION
+   =========================================
+   Replace the contact placeholders and image paths with verified details
+   before publishing. The copy describes the organisation's stated focus;
+   it does not claim clinical credentials or services that have not been confirmed.
+*/
+
+/* =========================================
    TYPES
    ========================================= */
 export interface NavLink {
@@ -6,7 +14,8 @@ export interface NavLink {
   href: string;
 }
 export interface NavConfig {
-  logoText: string;
+  logo: string;
+  logo_alt: string;
   links: NavLink[];
   cta: { text: string; href: string };
 }
@@ -30,13 +39,13 @@ export interface HeroConfig {
   socials: SocialLink[];
   stats: HeroStat[];
 }
+
 export interface ServiceItem {
   id: string;
   title: string;
   description: string;
   icon: string;
 }
-
 export interface ServicesConfig {
   id: string;
   title: string;
@@ -48,38 +57,47 @@ export interface AboutConfig {
   title: string;
   subtitle: string;
   paragraphs: string[];
+
   image: {
     src: string;
     alt: string;
   };
+
+  video: {
+    src: string;
+    poster: string;
+    title: string;
+  };
+
   cta: {
     text: string;
     href: string;
   };
 }
+
 export interface AwardItem {
   year: string;
   title: string;
   organization: string;
   icon: string;
 }
-
 export interface AwardsConfig {
   title: string;
   subtitle: string;
   items: AwardItem[];
 }
+
 export interface ContactConfig {
   title: string;
   subtitle: string;
-  whatsappNumber: string; // Format: country code + number, no symbols (e.g., 263782222868)
+  whatsappNumber: string; // Country code + number, digits only
   email: string;
   location: string;
 }
 export interface FooterConfig {
   quote: string;
   author: string;
-  copyright: string; // We will remove the year from here and generate it in the component
+  copyright: string;
   links: NavLink[];
   designedBy: {
     name: string;
@@ -94,185 +112,204 @@ export interface SiteConfig {
   about: AboutConfig;
   awards: AwardsConfig;
   contact: ContactConfig;
-  footer: FooterConfig; 
+  footer: FooterConfig;
 }
-
 
 /* =========================================
    DATA
    ========================================= */
 export const siteConfig: SiteConfig = {
   nav: {
-    logoText: "LM.",
+    logo: "/elimo-oasis-flower.svg",
+    logo_alt: "elimo logo",
     links: [
       { label: "Home", href: "#home" },
-      { label: "About", href: "#about" },
-      { label: "Services", href: "#services" },
+      { label: "Our Mission", href: "#about" },
+      { label: "What We Do", href: "#services" },
+      { label: "Our Focus", href: "#awards" },
       { label: "Contact", href: "#contact" },
     ],
-    cta: { text: "Hire Me", href: "#contact" },
+    cta: { text: "Reach Out", href: "#contact" },
   },
+
   hero: {
-    // Added credentials back
-    credentials: "PMP · PMI-ACP · Certified Project Director",
-    // Adjusted headline to match the reference "I'm a [Role]" structure
-    headline: "I'm a Project Management Consultant",
-    name: "Lorna Moffat",
+    credentials: "BOY CHILD WELLBEING · MENTAL HEALTH · EMPOWERMENT",
+    headline: "A brighter future starts with being heard.",
+    name: "Elimo Oasis",
     tagline:
-      "Strategic Programs and Portfolio Leader with over 15 years of experience leading multi-million-dollar initiatives across regulated, multi-stakeholder environments.",
+      "Supporting the mental, emotional and social wellbeing of boys, children and young people in Zimbabwe. We work to create safer spaces where every boy can speak openly, find support, build confidence and know that his wellbeing matters.",
     image: {
-      src: "/Lorna-Hero.png",
-      alt: "Lorna Moffat",
+      src: "/elimo-oasis-hero.jpeg",
+      alt: "A welcoming image representing boys and young people feeling supported and included",
     },
-    cta: { text: "Learn more", href: "#about" },
+    cta: { text: "Discover our mission", href: "#about" },
     socials: [
+      // Replace # with the organisation's verified social media URLs.
+      { icon: "fa-facebook-f", href: "#" },
+      { icon: "fa-instagram", href: "#" },
       { icon: "fa-linkedin-in", href: "#" },
-      { icon: "fa-facebook", href: "#" },
     ],
     stats: [
-      { value: "15+", label: "Years Experience" },
-      { value: "$12.9M+", label: "Portfolio Managed" },
-      { value: "50+", label: "Projects Delivered" },
+      { value: "Children", label: "Protecting our future" },
+      { value: "Whole-person", label: "Mental and social wellbeing" },
+      { value: "Zimbabwe", label: "Our home and starting point" },
     ],
   },
-  ///////////////////////////////////SERVICES////////////////////////////////////////
+
   services: {
     id: "home-page-Services",
-    title: "Consulting Services",
+    title: "How We Make a Difference",
     subtitle:
-      "Comprehensive project management and business development solutions tailored to your organization's needs.",
+      "We bring people, families, schools and communities together to strengthen mental health awareness, inclusion and support for boys and young people.",
     items: [
       {
-        id: "project-management",
-        title: "Project Planning & Execution",
+        id: "mental-health-awareness",
+        title: "Mental Health Awareness",
         description:
-          "End-to-end project management from conception to completion, ensuring timely delivery and quality results.",
-        icon: "fa-project-diagram",
+          "Creating open, age-appropriate conversations about depression, anxiety, stress and other mental health challenges—so young people can recognise when they need support and feel safer asking for it.",
+        icon: "fa-brain",
       },
       {
-        id: "business-strategy",
-        title: "Business Strategy & Development",
+        id: "advocacy",
+        title: "Advocacy for the Boy Child",
         description:
-          "Strategic planning and business development to drive growth and competitive advantage.",
-        icon: "fa-chart-line",
+          "Championing the rights, dignity and wellbeing of boys, and challenging stigma and harmful expectations that can make it difficult for them to talk about their struggles.",
+        icon: "fa-bullhorn",
       },
       {
-        id: "process-improvement",
-        title: "Process Improvement",
+        id: "empowerment",
+        title: "Youth Empowerment",
         description:
-          "Streamlining operations and implementing efficient processes to maximize productivity.",
-        icon: "fa-cogs",
+          "Encouraging boys and young people to participate in decisions that affect them, build self-confidence, understand their strengths and have a meaningful voice in their communities.",
+        icon: "fa-hand-holding-heart",
       },
       {
-        id: "team-leadership",
-        title: "Team Building & Leadership",
+        id: "school-and-community",
+        title: "School & Community Engagement",
         description:
-          "Developing high-performing teams and coaching leaders to achieve their full potential.",
-        icon: "fa-users",
+          "Working with schools, families and community spaces to promote understanding, early support, positive relationships and environments where children feel respected and included.",
+        icon: "fa-school",
       },
       {
-        id: "change-management",
-        title: "Change Management",
+        id: "training-and-capacity",
+        title: "Training & Capacity Building",
         description:
-          "Guiding organizations through transformational changes with minimal disruption.",
-        icon: "fa-exchange-alt",
+          "Supporting educators, caregivers and community stakeholders with learning opportunities that build awareness of young people's psychosocial needs and strengthen supportive responses.",
+        icon: "fa-chalkboard-teacher",
       },
       {
-        id: "risk-assessment",
-        title: "Risk Assessment & Mitigation",
+        id: "family-and-carer-support",
+        title: "Family & Caregiver Involvement",
         description:
-          "Identifying potential risks and developing strategies to minimize their impact.",
-        icon: "fa-shield-alt",
+          "Recognising the important role of families and caregivers by encouraging informed, compassionate support and stronger connections around the wellbeing of each child.",
+        icon: "fa-people-group",
       },
     ],
   },
-
-  ///////////////////////////////////////////ABOUT/////////////////////////////////////////
 
   about: {
-    title: "About Lorna",
+    title: "Every Boy Deserves to Be Heard",
     subtitle:
-      "Strategic leadership backed by 15+ years of delivering complex initiatives.",
+      "A society that listens to its boys is better equipped to help them grow, thrive and reach their potential.",
     paragraphs: [
-      "I specialize in leading multi-million-dollar initiatives across regulated, multi-stakeholder environments. My expertise spans program design, cross-functional coordination, strategic planning, monitoring and evaluation oversight, proposal development, and governance compliance.",
-      "I am passionate about guiding teams in translating strategy into measurable operational plans, supervising implementation against Key Performance Indicators, ensuring financial and narrative reporting integrity, and maintaining alignment with regulatory and institutional frameworks.",
+      "Elimo Oasis is focused on the mental health and psychosocial wellbeing of the boy child, with particular attention to children, adolescents and young people in Zimbabwe. Boys can face pressures at home, at school and in their communities, yet may feel they have to hide fear, sadness, stress or uncertainty. We believe their experiences deserve to be taken seriously and met with understanding rather than judgement.",
+      "Our approach brings together advocacy, empowerment and service-user involvement, training, education and capacity building. We aim to strengthen awareness and supportive environments across families, schools, communities, primary care and specialist-care settings. We also recognise that mental health experiences are varied and can include depression, anxiety, stress-related conditions, psychosis, bipolar disorder, dementia and other neurocognitive conditions.",
+      "We believe young people should have a voice in matters affecting their lives. By encouraging participation and collaboration with families, carers and relevant community stakeholders, we want to help reduce stigma, improve understanding and make it easier for boys to seek appropriate support when they need it.",
     ],
     image: {
-      src: "/About-Lorna.jpeg",
-      alt: "Lorna Moffat working",
+      src: "/elimo-oasis-about.png",
+      alt: "Children and young people participating in a supportive community setting",
+    },
+    video: {
+      src: "/elimo-introduction.mp4",
+      poster: "/playthumnail.png",
+      title: "Discover Elimo Oasis",
     },
     cta: {
-      text: "Download Full CV",
-      href: "/cv.pdf",
+      text: "Talk to us",
+      href: "#contact",
     },
   },
 
-  ///////////////////////////////////awards////////////////////////////////
+  /*
+   * This section reuses the original template's awards layout.
+   * Its content has been changed to areas of commitment so the site
+   * does not publish invented awards, dates or organisational partners.
+   */
   awards: {
-    title: "Achievements & Recognition",
+    title: "The Values Behind Our Work",
     subtitle:
-      "Industry recognition that speaks to my commitment to excellence and strategic leadership.",
+      "Our work is guided by dignity, participation and the belief that every child deserves understanding and support.",
     items: [
       {
-        year: "2024",
-        title: "Leader of the Year - Telecommunications",
-        organization: "Chartered Institute of Project Managers",
-        icon: "fa-trophy",
+        year: "Our approach",
+        title: "Advocacy",
+        organization:
+          "Speaking up for the mental health, rights and wellbeing of boys and young people.",
+        icon: "fa-bullhorn",
       },
       {
-        year: "2023",
-        title: "Woman of Impact",
-        organization: "CEO's Network",
-        icon: "fa-crown",
+        year: "Our approach",
+        title: "Empowerment",
+        organization:
+          "Helping young people build confidence, agency and the ability to participate in decisions that affect them.",
+        icon: "fa-hand-holding-heart",
       },
       {
-        year: "2023",
-        title: "Silver Award - Project Management",
-        organization: "CEO's Network",
-        icon: "fa-medal",
+        year: "Our approach",
+        title: "Service-user involvement",
+        organization:
+          "Making space for the voices and experiences of the children and young people at the centre of our work.",
+        icon: "fa-comments",
       },
       {
-        year: "2022",
-        title: "Woman of Influence",
-        organization: "Marketers Association of Zimbabwe",
-        icon: "fa-star",
+        year: "Our approach",
+        title: "Education & awareness",
+        organization:
+          "Encouraging informed conversations about mental health and psychosocial disabilities.",
+        icon: "fa-book-open",
       },
       {
-        year: "2022 & 2023",
-        title: "Influential Woman in Project Management",
-        organization: "PMI Zimbabwe & CIPMZ",
-        icon: "fa-award",
+        year: "Our approach",
+        title: "Training & capacity building",
+        organization:
+          "Strengthening the knowledge and confidence of people who support children and young people.",
+        icon: "fa-chalkboard-teacher",
       },
       {
-        year: "2022",
-        title: "Top 50 Visionary Women",
-        organization: "Women Corporate Directors Network",
-        icon: "fa-gem",
+        year: "Our approach",
+        title: "Community collaboration",
+        organization:
+          "Connecting families, carers, schools and community support systems around young people's wellbeing.",
+        icon: "fa-people-group",
       },
     ],
   },
-  
+
   contact: {
-    title: "Let's Work Together",
-    subtitle: "Ready to move your business forward? Fill out the form below and it will send a message directly to my WhatsApp.",
-    whatsappNumber: "263782222868", // Make sure this matches Lorna's actual WhatsApp number
-    email: "lornamoffat3@gmail.com",
-    location: "Harare, Zimbabwe",
+    title: "Start a Conversation",
+    subtitle:
+      "Whether you are a young person, parent, caregiver, educator or community partner, we welcome conversations about the wellbeing of boys and young people. Reach out to learn more about our work or discuss ways to get involved.",
+    // Add only the organisation's confirmed contact details before launch.
+    whatsappNumber: "",
+    email: "",
+    location: "Zimbabwe, Africa",
   },
- footer: {
-    quote: "Strategy without execution is just a dream. I help you turn your plans into measurable progress and sustainable impact.",
-    author: "Lorna Moffat",
-    copyright: "Lorna Moffat. All rights reserved.",
+
+  footer: {
+    quote:
+      "A boy should never have to struggle in silence. When we listen, understand and stand alongside our young people, we help make room for healthier futures.",
+    author: "Elimo Oasis",
+    copyright: "Elimo Oasis. All rights reserved.",
     links: [
       { label: "Home", href: "#home" },
-      { label: "Services", href: "#services" },
-      { label: "About", href: "#about" },
+      { label: "Our Mission", href: "#about" },
+      { label: "What We Do", href: "#services" },
       { label: "Contact", href: "#contact" },
     ],
     designedBy: {
-      name: "Valis",
-      url: "https://valistech.vercel.app/", // You can update this URL later
+      name: "Valis Cybernet",
+      url: "https://valistech.vercel.app/",
     },
   },
 };
-
