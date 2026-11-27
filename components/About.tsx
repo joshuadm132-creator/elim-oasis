@@ -8,7 +8,7 @@ export default function About() {
   return (
     <section id="about" className="bg-ink py-24 sm:py-32 overflow-hidden">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        {/* <Reveal> */}
+        <Reveal>
           <div className="grid grid-cols-1 gap-y-16 gap-x-16 lg:grid-cols-2 lg:items-center">
             {/* LEFT COLUMN: Introduction Video */}
             <div className="relative mx-auto w-full max-w-md lg:max-w-none">
@@ -16,15 +16,14 @@ export default function About() {
               <div className="absolute inset-0 translate-x-5 translate-y-5 bg-brand rounded-sm" />
 
               {/* Video container */}
-              {/* <Reveal> */}
+              <Reveal>
                 <div className="relative z-10 aspect-[4/5] w-full overflow-hidden bg-ink-soft shadow-md rounded-sm">
                   <AboutVideo
                     src={about.video.src}
                     poster={about.video.poster}
-                    title={about.video.title}
                   />
                 </div>
-              {/* </Reveal> */}
+              </Reveal>
             </div>
 
             {/* RIGHT COLUMN: Text Content */}
@@ -55,7 +54,7 @@ export default function About() {
               </div>
             </div>
           </div>
-        {/* </Reveal> */}
+        </Reveal>
       </div>
     </section>
   );
