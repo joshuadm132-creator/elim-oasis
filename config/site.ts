@@ -147,7 +147,7 @@ export const siteConfig: SiteConfig = {
       // Replace # with the organisation's verified social media URLs.
       { icon: "fa-facebook-f", href: "#" },
       { icon: "fa-instagram", href: "#" },
-      { icon: "fa-linkedin-in", href: "#" },
+     
     ],
     stats: [
       { value: "Children", label: "Protecting our future" },
@@ -222,7 +222,7 @@ export const siteConfig: SiteConfig = {
     },
     video: {
       src: "/elimo-introduction.mp4",
-      poster: "/playthumnail.png",
+      poster: "/playthumnail.jpeg",
       title: "Discover Elimo Oasis",
     },
     cta: {

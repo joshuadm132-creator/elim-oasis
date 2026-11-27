@@ -30,32 +30,31 @@ export default function AboutVideo({
   return (
     <>
       {/* Video Thumbnail */}
-      <button
-        type="button"
-        onClick={() => setIsOpen(true)}
-        aria-label={`Play ${title}`}
-        className="group relative block w-full overflow-hidden text-left"
-      >
-        <Image
-          src={poster}
-          alt={title}
-          fill
-          sizes="(max-width: 1024px) 100vw, 50vw"
-          className="object-cover transition-transform duration-700 group-hover:scale-105"
-        />
+      
+<button
+  type="button"
+  onClick={() => setIsOpen(true)}
+  aria-label={`Play ${title}`}
+  className="group absolute inset-0 h-full w-full overflow-hidden text-left"
+>
+  <Image
+    src={poster}
+    alt={title}
+    fill
+    priority
+    sizes="(max-width: 1024px) 100vw, 50vw"
+    className="object-cover transition-transform duration-700 group-hover:scale-105"
+  />
 
-        {/* Dark overlay */}
-        <div className="absolute inset-0 bg-black/30 transition-colors group-hover:bg-black/40" />
+  <div className="absolute inset-0 bg-black/30 transition-colors group-hover:bg-black/40" />
 
-        {/* Play button */}
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="flex h-20 w-20 items-center justify-center rounded-full bg-brand text-ink shadow-xl transition-transform duration-300 group-hover:scale-110">
-            <i className="fas fa-play ml-1 text-2xl" aria-hidden="true" />
-          </div>
-        </div>
+  <div className="absolute inset-0 flex items-center justify-center">
+    <div className="flex h-20 w-20 items-center justify-center rounded-full bg-brand text-ink shadow-xl transition-transform duration-300 group-hover:scale-110">
+      <i className="fas fa-play ml-1 text-2xl" aria-hidden="true" />
+    </div>
+  </div>
+</button>
 
-        <span className="sr-only">Play introduction video</span>
-      </button>
 
       {/* Video Modal */}
       {isOpen && (
